@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support | TashWeath</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6366f1',
+                        'primary-dark': '#4f46e5',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-[#0b0f19] dark:text-slate-100 flex flex-col min-h-screen">
+
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 dark:bg-[#111726]/80 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <span class="text-2xl animate-[spin_20s_linear_infinite] group-hover:text-primary transition-colors">☀️</span>
+                <span class="font-display text-xl font-bold tracking-tight">Global<span class="text-orange-500 bg-clip-text">Weath</span></span>
+            </a>
+
+            <ul class="hidden md:flex gap-8">
+                <li><a href="index.html" class="text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors">Home</a></li>
+                <li><a href="cities.html" class="text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors">Cities</a></li>
+                <li><a href="support.html" class="text-sm font-medium text-primary relative after:absolute after:-bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-primary after:rounded-full">Support</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors">
+                    <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-32 pb-24">
+        <div class="max-w-3xl mx-auto px-6">
+            
+            <div class="text-center mb-16">
+                <span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wide uppercase mb-4 border border-primary/20">Help Center</span>
+                <h1 class="font-display text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">How can we help you?</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-lg">Send us a message and our team will get back to you within 24 hours.</p>
+            </div>
+
+            <div class="bg-white dark:bg-[#111726] p-8 md:p-10 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-100 dark:border-slate-800">
+                <form id="supportForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="firstName" class="block text-sm font-medium text-slate-700 dark:text-slate-300">First Name</label>
+                            <input type="text" id="firstName" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all dark:bg-[#0b0f19] dark:border-slate-700 dark:focus:border-primary dark:text-white" placeholder="Your first name">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="lastName" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Last Name</label>
+                            <input type="text" id="lastName" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all dark:bg-[#0b0f19] dark:border-slate-700 dark:focus:border-primary dark:text-white" placeholder="Your last name">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Email Address</label>
+                        <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all dark:bg-[#0b0f19] dark:border-slate-700 dark:focus:border-primary dark:text-white" placeholder="your.email@gmail.com">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Subject</label>
+                        <select id="subject" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all dark:bg-[#0b0f19] dark:border-slate-700 dark:focus:border-primary dark:text-white appearance-none cursor-pointer">
+                            <option value="general">General Inquiry</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="api">API Access</option>
+                            <option value="bug">Report a Bug</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Message</label>
+                        <textarea id="message" rows="5" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all dark:bg-[#0b0f19] dark:border-slate-700 dark:focus:border-primary dark:text-white resize-none" placeholder="How can we help you today?"></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-4 rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/30 flex items-center justify-center gap-2">
+                        <span>Send Message</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+
+                    <div id="successMessage" class="hidden text-center mt-4 p-4 bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400 rounded-xl font-medium border border-emerald-200 dark:border-emerald-500/20">
+                        Message sent successfully! We'll be in touch soon.
+                    </div>
+                </form>
+            </div>
+
+            <div class="mt-20">
+                <h2 class="font-display text-2xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <div class="p-6 rounded-2xl bg-white dark:bg-[#111726] border border-slate-100 dark:border-slate-800">
+                        <h3 class="font-semibold text-lg mb-2">Where does your weather data come from?</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">We source our live metrics from the Open-Meteo API, which aggregates data from global meteorological models including NOAA and ECMWF.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-[#111726] border border-slate-100 dark:border-slate-800">
+                        <h3 class="font-semibold text-lg mb-2">How often is the data updated?</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Our atmospheric readings and forecasts are synchronized in real-time, pulling fresh data every time you load or search a city.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111726] mt-auto">
+        <div class="max-w-7xl mx-auto px-6 py-8 text-center">
+            <p class="text-sm text-slate-500 dark:text-slate-400">&copy; 2026 TashWeath Dashboard. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        // Check for saved theme preference or default to light
+        let isDarkMode = localStorage.getItem('theme') === 'dark';
+        
+        function updateTheme() {
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.innerHTML = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+            } else {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+            }
+        }
+
+        
+        updateTheme();
+
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            updateTheme();
+        });
+
+
+        const supportForm = document.getElementById('supportForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+
+        supportForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // UI state: Sending
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = `<svg class="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sending...`;
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+
+            setTimeout(() => {
+                // UI state: Success
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                
+
+                successMessage.classList.remove('hidden');
+                supportForm.reset();
+
+
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
